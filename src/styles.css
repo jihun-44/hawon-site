@@ -219,12 +219,12 @@ a { color: inherit; text-decoration: none; }
 .contact-card { padding: 30px; border-radius: 24px; background: var(--white); border: 2px solid var(--line); }
 .contact-label { font-weight: 800; color: var(--blue); margin-bottom: 14px; }
 .contact-id { font-size: 22px; font-weight: 800; margin-bottom: 14px; word-break: break-all; }
-.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } /* 두 칸이 똑같은 모양이 되게 버튼 폭을 반반으로 */
 .contact-empty { color: var(--muted); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  padding: 12px 24px; border: 2px solid var(--blue); border-radius: 999px;
+  padding: 12px 24px; border: 2px solid var(--blue); border-radius: 10px;
   background: var(--blue); color: var(--white); font-weight: 800; font-size: 16px;
 }
 .btn:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
@@ -238,7 +238,7 @@ a { color: inherit; text-decoration: none; }
 .outro-closing { font-size: clamp(24px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.03em; }
 .outro-name {
   display: flex; align-items: center; justify-content: center; gap: 22px;
-  margin: 30px 0 14px;
+  margin: 30px 0 48px;
   font-size: clamp(72px, 12vw, 170px); font-weight: 900; letter-spacing: -0.05em; line-height: 1;
 }
 .outro-num {
@@ -246,7 +246,6 @@ a { color: inherit; text-decoration: none; }
   width: 1.1em; height: 1.1em; border-radius: 50%;
   background: var(--white); color: var(--blue); font-size: 0.78em;
 }
-.outro-date { font-size: 20px; font-weight: 700; opacity: 0.9; margin-bottom: 34px; }
 .outro-toast { margin-top: 14px; font-weight: 700; }
 .footer { margin-top: clamp(80px, 10vw, 120px); padding: 22px 20px; font-size: 14px; opacity: 0.7; border-top: 1px solid rgba(255, 255, 255, 0.2); }
 

@@ -27,9 +27,6 @@ export default function Outro() {
           <span className="outro-num">{candidate.number}</span>
           <span>{candidate.name}</span>
         </motion.p>
-        <motion.p className="outro-date" {...fadeUp(on, 0.3)}>
-          {candidate.voteDate ? `${candidate.voteDate} 투표` : '투표일을 data.js에 넣어주세요'}
-        </motion.p>
         <button type="button" className="btn btn-light" onClick={share}>친구에게 공유하기</button>
         {shared && <p className="outro-toast" role="status">{shared}</p>}
       </div>

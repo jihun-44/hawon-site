@@ -6,7 +6,7 @@ npm run dev
 
 ## 글 고치기
 src/data.js 만 열어서 TODO 자리를 채우면 됩니다.
-(자기소개, 하고 싶은 말, 투표일, 인스타·디스코드 아이디)
+(자기소개, 하고 싶은 말)
 
 ## 배포 (GitHub Pages)
 main 브랜치에 push하면 GitHub Actions가 자동으로 빌드해서 배포합니다.

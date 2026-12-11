@@ -6,15 +6,15 @@ import Rise from './Rise.jsx'
 
 export default function Contact() {
   const on = useAnimate()
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState('') // 방금 복사한 칸: 'instagram' | 'discord'
 
-  const copyDiscord = async () => {
+  const copy = async (key, text) => {
     try {
-      await navigator.clipboard.writeText(contact.discord)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
+      await navigator.clipboard.writeText(text)
+      setCopied(key)
+      setTimeout(() => setCopied(''), 1800)
     } catch {
-      window.prompt('아래 사용자명을 복사하세요', contact.discord)
+      window.prompt('아래 아이디를 복사하세요', text)
     }
   }
 
@@ -28,9 +28,17 @@ export default function Contact() {
           <div className="contact-card">
             <p className="contact-label">인스타그램</p>
             {contact.instagram ? (
-              <a className="btn" href={`https://instagram.com/${contact.instagram}`} target="_blank" rel="noreferrer">
-                @{contact.instagram} 열기
-              </a>
+              <>
+                <p className="contact-id">@{contact.instagram}</p>
+                <div className="contact-actions">
+                  <button type="button" className="btn" onClick={() => copy('instagram', contact.instagram)}>
+                    {copied === 'instagram' ? '복사됨' : '아이디 복사'}
+                  </button>
+                  <a className="btn btn-ghost" href={`https://instagram.com/${contact.instagram}`} target="_blank" rel="noreferrer">
+                    인스타 프로필 열기
+                  </a>
+                </div>
+              </>
             ) : (
               <p className="contact-empty">아이디를 data.js에 넣어주세요</p>
             )}
@@ -38,16 +46,18 @@ export default function Contact() {
 
           <div className="contact-card">
             <p className="contact-label">디스코드</p>
-            {contact.discord ? (
+            {contact.discord || contact.discordId ? (
               <>
-                <p className="contact-id">{contact.discord}</p>
+                {contact.discord && <p className="contact-id">{contact.discord}</p>}
                 <div className="contact-actions">
-                  <button type="button" className="btn" onClick={copyDiscord}>
-                    {copied ? '복사됨' : '사용자명 복사'}
-                  </button>
+                  {contact.discord && (
+                    <button type="button" className="btn" onClick={() => copy('discord', contact.discord)}>
+                      {copied === 'discord' ? '복사됨' : '아이디 복사'}
+                    </button>
+                  )}
                   {contact.discordId && (
-                    <a className="btn btn-ghost" href={`https://discord.com/users/${contact.discordId}`} target="_blank" rel="noreferrer">
-                      프로필 열기
+                    <a className={contact.discord ? 'btn btn-ghost' : 'btn'} href={`https://discord.com/users/${contact.discordId}`} target="_blank" rel="noreferrer">
+                      디스코드 프로필 열기
                     </a>
                   )}
                 </div>

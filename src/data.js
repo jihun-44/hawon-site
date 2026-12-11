@@ -8,8 +8,6 @@ export const candidate = {
   name: '이하원',
   role: '2학년 부회장 후보',
   school: '부산소프트웨어마이스터고등학교',
-  // TODO: 투표일 (예: '12월 18일 (금)')
-  voteDate: '',
 }
 
 export const hero = {
@@ -60,12 +58,12 @@ export const message = {
 // 선관위에서 안 된다고 하면 enabled를 false로 바꾸면 문의 섹션이 사라져요.
 export const contact = {
   enabled: true,
-  // TODO: 인스타 아이디 (@ 빼고)
-  instagram: '',
-  // TODO: 디스코드 사용자명
-  discord: '',
-  // 선택: 디스코드 숫자 ID (있으면 "프로필 열기" 링크도 생겨요)
-  discordId: '',
+  // 인스타 아이디 (@ 빼고)
+  instagram: 'hxwon10',
+  // 선택: 디스코드 사용자명 (있으면 "사용자명 복사" 버튼이 생겨요)
+  discord: 'hawon728',
+  // 디스코드 숫자 ID ("프로필 열기" 링크)
+  discordId: '1235914824504967219',
 }
 
 export const closing = '조용히 듣고, 확실히 움직이겠습니다.'
