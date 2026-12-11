@@ -24,7 +24,10 @@ export default function About() {
             ))}
           </h2>
           {/* 소개 글은 선택: 비어 있으면 사진·제목만 */}
-          {about.lines.map((l) => <p key={l} className="about-line">{l}</p>)}
+          {/* 마지막 줄은 다짐이라 강조 */}
+          {about.lines.map((l, i) => (
+            <p key={l} className={`about-line${i === about.lines.length - 1 ? ' about-pledge' : ''}`}>{l}</p>
+          ))}
         </motion.div>
       </div>
     </section>
