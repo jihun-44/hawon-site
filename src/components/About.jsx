@@ -2,7 +2,6 @@ import { motion } from 'motion/react'
 import { about, candidate } from '../data.js'
 import { useAnimate, EASE, VIEW } from '../useAnimate.js'
 import Rise from './Rise.jsx'
-import Placeholder from './Placeholder.jsx'
 
 // 사진은 왼쪽에서, 글은 오른쪽에서 가운데로 모임
 export default function About() {
@@ -24,11 +23,8 @@ export default function About() {
               <Rise key={l} delay={0.3 + i * 0.12}>{l}</Rise>
             ))}
           </h2>
-          {about.lines.length ? (
-            about.lines.map((l) => <p key={l} className="about-line">{l}</p>)
-          ) : (
-            <Placeholder>자기소개 3~4줄이 들어갈 자리예요. data.js의 about.lines에 넣어주세요.</Placeholder>
-          )}
+          {/* 소개 글은 선택: 비어 있으면 사진·제목만 */}
+          {about.lines.map((l) => <p key={l} className="about-line">{l}</p>)}
         </motion.div>
       </div>
     </section>

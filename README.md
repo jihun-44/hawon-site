@@ -5,8 +5,9 @@ npm install
 npm run dev
 
 ## 글 고치기
-src/data.js 만 열어서 TODO 자리를 채우면 됩니다.
-(자기소개, 하고 싶은 말)
+src/data.js 만 열어서 고치면 됩니다.
+자기소개(about.lines)는 선택: 넣으면 소개 제목 아래에 나와요.
+빨간 버전: red.html (또는 주소 끝에 ?red)
 
 ## 배포 (GitHub Pages)
 main 브랜치에 push하면 GitHub Actions가 자동으로 빌드해서 배포합니다.
