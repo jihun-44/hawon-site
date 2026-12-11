@@ -3,6 +3,9 @@
 //  "TODO"라고 적힌 곳은 아직 받지 못한 글이에요. 채워 넣으면 끝!
 // ============================================================
 
+// 프로필(헤더·CD): 빨간 버전은 배경을 빨갛게 칠한 사진
+export const logo = document.documentElement.dataset.theme === 'red' ? 'img/logo-red.png' : 'img/logo.png'
+
 export const candidate = {
   number: 2,
   name: '이하원',
@@ -44,7 +47,7 @@ export const about = {
 }
 
 export const song = {
-  title: '이하원 캠프송',
+  title: '이하원 선거송',
   src: 'audio/song.m4a',
   // TODO: 가사. 한 줄에 하나씩.
   lyrics: [],

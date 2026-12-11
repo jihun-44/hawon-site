@@ -13,6 +13,8 @@
     <meta property="og:image" content="https://jihun-44.github.io/hawon-site/img/og.jpg" />
     <meta property="og:url" content="https://jihun-44.github.io/hawon-site/" />
 
+    <!-- 주소 끝에 ?red 면 빨간 버전: 모든 코드보다 먼저 정해야 해서 여기서 -->
+    <script>if (new URLSearchParams(location.search).has('red')) document.documentElement.dataset.theme = 'red'</script>
   </head>
   <body>
     <div id="root"></div>

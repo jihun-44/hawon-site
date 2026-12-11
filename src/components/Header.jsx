@@ -1,10 +1,10 @@
-import { candidate, contact } from '../data.js'
+import { candidate, contact, logo } from '../data.js'
 
 export default function Header() {
   return (
     <header className="header">
       <a href="#top" className="brand">
-        <img className="brand-logo" src="img/logo.png" alt={`기호 ${candidate.number}번 ${candidate.name}`} />
+        <img className="brand-logo" src={logo} alt={`기호 ${candidate.number}번 ${candidate.name}`} />
       </a>
       <nav className="nav">
         <a href="#pledges">공약</a>
