@@ -28,9 +28,19 @@ export default function Flip() {
   const on = useAnimate()
   const inView = useInView(ref, { once: true, amount: 0.6 })
   const [play, setPlay] = useState(false)
+  const jumpUntil = useRef(0) // 메뉴(#about 등) 눌러 지나가는 중이면 붙잡지 않음
+
+  useEffect(() => {
+    const onClick = (e) => {
+      if (e.target.closest('a[href^="#"]')) jumpUntil.current = Date.now() + 2000
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
 
   useEffect(() => {
     if (!on || !inView) return
+    if (Date.now() < jumpUntil.current) { setPlay(true); return } // 재생만, 고정·잠금 없음
     const unlock = lockScroll()
     setPlay(true) // 화면을 맞추는 동안 사진이 같이 들어옴
     const t = setTimeout(unlock, PLAY_MS)

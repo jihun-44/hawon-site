@@ -7,7 +7,8 @@ React 18 + Vite 5 + Motion(`motion/react`) 정적 페이지. GitHub Pages(https:
 - `src/data.js`: 사이트의 모든 글. `TODO` 자리는 아직 받지 못한 글(자기소개, 하고 싶은 말. 캠프송 가사(`song.lyrics`)는 지금 화면 어디에도 안 나옴). 비어 있으면 점선 Placeholder가 보임.
 - `src/useAnimate.js`: 화면 769px 이상 + 동작 줄이기 꺼짐일 때만 애니메이션(`useAnimate()`). `fadeUp(on, delay)`·`EASE`·`VIEW` 공용 설정.
 - `src/components/Rise.jsx`: 가려진 칸 아래에서 글자가 올라오는 효과(제목용).
-- `src/components/`: Header, Hero(국밥 + 김), Promise(글자 채우기), Flip(‘거꾸로’가 똑바로→뒤집힘), Pledges(공약 3개 차례로), About, Gallery(포스터·피켓, 라이트박스), Song(헤더 밑 고정 CD 플레이어, 프로필 사진이 CD, 재생 중 회전, 자동재생 없음, 반복), Message, Contact(`contact.enabled`로 켜고 끔), Outro(공유하기).
+- 섹션 순서: 히어로 → 약속 문장 → 공약 → 거꾸로 → 소개+하고 싶은 말(배경 이어짐) → 포스터·피켓 → 문의 → 마무리.
+- `src/components/`: Header, Hero(국밥 + 김), Promise(글자 채우기), Flip(‘거꾸로’가 똑바로→뒤집힘), Pledges(공약 3개 차례로), About, Gallery(포스터·피켓, 라이트박스), Song(오른쪽 아래 고정 CD 플레이어, 프로필 사진이 CD, 재생 중 회전, 자동재생 없음, 반복), Message, Contact(`contact.enabled`로 켜고 끔), Outro(공유하기).
 - `public/img`, `public/audio`: 포스터·피켓 PDF에서 뽑은 사진, 캠프송(14초 m4a).
 
 ## 정해진 방향 (바꾸지 말 것)

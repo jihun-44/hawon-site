@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { song } from '../data.js'
 
-// 헤더 밑에 고정된 CD 플레이어. 자동재생 없음: 누를 때만 재생, 계속 반복.
+// 오른쪽 아래 구석에 고정된 CD 플레이어. 자동재생 없음: 누를 때만 재생, 계속 반복.
 export default function Song() {
   const audio = useRef(null)
   const [playing, setPlaying] = useState(false)

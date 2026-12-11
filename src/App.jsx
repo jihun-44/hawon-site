@@ -19,11 +19,12 @@ export default function App() {
       <main>
         <Hero />
         <Promise />
-        <About />
         <Pledges />
         <Flip />
-        <Gallery />
+        {/* 자기소개 + 하고 싶은 말: 배경을 이어 붙여 한 섹션처럼 보이게 */}
+        <About />
         <Message />
+        <Gallery />
         {contact.enabled && <Contact />}
         <Outro />
       </main>

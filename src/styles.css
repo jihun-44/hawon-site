@@ -117,11 +117,14 @@ a { color: inherit; text-decoration: none; }
 }
 .flip-word { display: inline-block; color: var(--blue); transform-origin: 50% 52%; }
 .flip-strong { color: var(--blue-deep); }
-.flip-photo { position: relative; align-self: end; }
-.flip-photo img { width: 100%; }
+.flip-photo { position: relative; align-self: end; container-type: inline-size; }
+.flip-photo img { position: relative; z-index: 1; width: 100%; }
+/* 사진 뒤에 깔리는 거대한 기호 2: 인물이 숫자 앞에 서 있는 포스터 느낌 */
 .flip-badge {
-  position: absolute; top: 4%; left: 0; z-index: 1;
-  color: var(--blue); font-size: 120px; font-weight: 900; line-height: 1;
+  /* 숫자 높이 ≈ 사진(사람) 높이: 사진 비율 810/700 ÷ 숫자 높이 0.7em ≈ 165cqw */
+  position: absolute; left: 38%; bottom: 0; z-index: 0; transform: translateX(-50%);
+  color: #b6d3ff; font-size: 165cqw; font-weight: 900; line-height: 0.74; letter-spacing: -0.06em;
+  pointer-events: none; user-select: none;
 }
 
 /* ---------- 4. 공약 ---------- */
@@ -180,9 +183,9 @@ a { color: inherit; text-decoration: none; }
   background: var(--white); color: var(--ink); font-weight: 800;
 }
 
-/* ---------- 7. 캠프송: 헤더 밑에 고정된 CD 플레이어 ---------- */
+/* ---------- 7. 캠프송: 오른쪽 아래 구석에 고정된 CD 플레이어 (위쪽 내용을 가리지 않게) ---------- */
 .player {
-  position: fixed; top: 84px; right: clamp(20px, 4vw, 48px); z-index: 49;
+  position: fixed; bottom: max(20px, env(safe-area-inset-bottom)); right: clamp(16px, 4vw, 48px); z-index: 49;
   display: flex; align-items: center; gap: 12px;
   padding: 8px 8px 8px 10px; border-radius: 999px;
   background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
@@ -207,7 +210,7 @@ a { color: inherit; text-decoration: none; }
 .player-btn svg { width: 18px; height: 18px; fill: var(--white); }
 
 /* ---------- 8. 하고 싶은 말 ---------- */
-.message { padding: clamp(80px, 10vw, 140px) 0; text-align: center; }
+.message { padding: clamp(20px, 3vw, 40px) 0 clamp(80px, 10vw, 140px); text-align: center; background: var(--sky-pale); } /* 소개 섹션 바로 아래 이어짐 */
 .message .section-title { color: var(--blue); }
 .message-line { font-size: clamp(24px, 3.6vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.45; max-width: 22em; margin: 0 auto; }
 
@@ -269,14 +272,13 @@ a { color: inherit; text-decoration: none; }
 
   .flip-stage { grid-template-columns: 1fr; padding-top: 70px; min-height: auto; }
   .flip-text { font-size: clamp(56px, 17vw, 90px); }
-  .flip-badge { font-size: 88px; }
 
   .pledge-list, .about-grid, .gallery-grid, .contact-grid { grid-template-columns: 1fr; }
   .pledge h3 { font-size: 23px; }
   .about-photo { max-width: 420px; }
-  .player { top: 76px; gap: 8px; }
+  .player { gap: 8px; }
   .cd { width: 40px; height: 40px; }
-  .player-title { font-size: 14px; }
+  .player-title { display: none; } /* 폰에선 CD와 ▶만: 아래 내용을 덜 가리게 */
 }
 
 @media (prefers-reduced-motion: reduce) {
