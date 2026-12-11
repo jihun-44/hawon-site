@@ -69,7 +69,7 @@ export default function Flip() {
           variants={{ hide: { x: 120, opacity: 0 }, show: { x: 0, opacity: 1 } }}
           transition={{ duration: 1.3, ease: EASE }}
         >
-          <span className="flip-badge">기호<b>{candidate.number}</b></span>
+          <span className="flip-badge" aria-label={`기호 ${candidate.number}번`}>{candidate.number}</span>
           <img src="img/peace.webp" alt="브이를 한 이하원 후보" />
         </motion.figure>
       </div>

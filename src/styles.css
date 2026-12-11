@@ -120,13 +120,9 @@ a { color: inherit; text-decoration: none; }
 .flip-photo { position: relative; align-self: end; }
 .flip-photo img { width: 100%; }
 .flip-badge {
-  position: absolute; top: 6%; left: 0; z-index: 1;
-  display: grid; place-items: center; text-align: center; line-height: 1.1;
-  width: 120px; height: 120px; border-radius: 50%;
-  background: var(--white); border: 3px dashed var(--sky); color: var(--blue);
-  font-weight: 800; font-size: 18px;
+  position: absolute; top: 4%; left: 0; z-index: 1;
+  color: var(--blue); font-size: 120px; font-weight: 900; line-height: 1;
 }
-.flip-badge b { display: block; font-size: 48px; font-weight: 900; }
 
 /* ---------- 4. 공약 ---------- */
 .pledges { padding: clamp(100px, 12vw, 150px) 0; }
@@ -274,8 +270,7 @@ a { color: inherit; text-decoration: none; }
 
   .flip-stage { grid-template-columns: 1fr; padding-top: 70px; min-height: auto; }
   .flip-text { font-size: clamp(56px, 17vw, 90px); }
-  .flip-badge { width: 92px; height: 92px; font-size: 15px; }
-  .flip-badge b { font-size: 36px; }
+  .flip-badge { font-size: 88px; }
 
   .pledge-list, .about-grid, .gallery-grid, .contact-grid { grid-template-columns: 1fr; }
   .pledge h3 { font-size: 23px; }
