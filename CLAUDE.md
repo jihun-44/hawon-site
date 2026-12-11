@@ -1,0 +1,22 @@
+# 프로젝트 안내 (Claude Code용)
+
+부산소프트웨어마이스터고 2학년 부회장 후보 **기호 2번 이하원**의 선거 홍보 사이트.
+React 18 + Vite 5 + Motion(`motion/react`) 정적 페이지. GitHub Pages(https://jihun-44.github.io/hawon-site/)에 배포, main에 push하면 자동 배포(`.github/workflows/deploy.yml`). 경로는 상대 경로(`base: './'`, `img/...`)로 써야 함.
+
+## 구조
+- `src/data.js`: 사이트의 모든 글. `TODO` 자리는 아직 받지 못한 글(자기소개, 하고 싶은 말, 투표일, 인스타·디스코드 아이디. 캠프송 가사(`song.lyrics`)는 지금 화면 어디에도 안 나옴). 비어 있으면 점선 Placeholder가 보임.
+- `src/useAnimate.js`: 화면 769px 이상 + 동작 줄이기 꺼짐일 때만 애니메이션(`useAnimate()`). `fadeUp(on, delay)`·`EASE`·`VIEW` 공용 설정.
+- `src/components/Rise.jsx`: 가려진 칸 아래에서 글자가 올라오는 효과(제목용).
+- `src/components/`: Header, Hero(국밥 + 김), Promise(글자 채우기), Flip(‘거꾸로’가 똑바로→뒤집힘), Pledges(공약 3개 차례로), About, Gallery(포스터·피켓, 라이트박스), Song(헤더 밑 고정 CD 플레이어, 프로필 사진이 CD, 재생 중 회전, 자동재생 없음, 반복), Message, Contact(`contact.enabled`로 켜고 끔), Outro(공유하기).
+- `public/img`, `public/audio`: 포스터·피켓 PDF에서 뽑은 사진, 캠프송(14초 m4a).
+
+## 정해진 방향 (바꾸지 말 것)
+- 애니메이션은 Beauté 템플릿(ovo-beaute.webflow.io)처럼 화면에 들어오면 한 번 재생(outExpo, 약 1~1.3초). 올려도 되돌리지 않음.
+- 글자 채우기(Promise·Message)와 ‘거꾸로’(Flip)는 화면에 60% 이상 들어오면 자동 재생. 스크롤 고정·스크롤 연동은 쓰지 않음(내리기 귀찮다는 피드백).
+- 폰(768px 이하)은 애니메이션 없음.
+- 흰 바탕 + 파랑 `#2D5BE3` + 하늘색 `#74C3FF`, 폰트 Pretendard(npm으로 번들).
+- 통통 튀는 스크롤 화살표 없음. 공약 카드·포스터는 0.1초 간격으로 차례로 등장.
+- 선거송 자동재생 금지.
+
+## 남은 일
+- `data.js`의 TODO 채우기

@@ -1,0 +1,71 @@
+// ============================================================
+//  사이트에 들어가는 글은 전부 여기서 고치면 됩니다.
+//  "TODO"라고 적힌 곳은 아직 받지 못한 글이에요. 채워 넣으면 끝!
+// ============================================================
+
+export const candidate = {
+  number: 2,
+  name: '이하원',
+  role: '2학년 부회장 후보',
+  school: '부산소프트웨어마이스터고등학교',
+  // TODO: 투표일 (예: '12월 18일 (금)')
+  voteDate: '',
+}
+
+export const hero = {
+  top: '뜨끈하고',
+  big: '든든한',
+  tail: '후보',
+  sub: '국밥처럼 믿고 찾는, 우리의 부회장',
+}
+
+export const promise = '여러분의 의견, 한 숟갈도 놓치지 않겠습니다.'
+
+export const pledges = [
+  {
+    tag: '행사',
+    title: '교내 행사 확대화',
+    desc: '구기종목 반대항전 · e스포츠 · 전공 대회 등 함께 즐기는 행사!',
+  },
+  {
+    tag: '소통',
+    title: '익명 건의 사이트',
+    desc: '익명으로 편하게 건의! 매일 확인하고 빠르게 답변!',
+  },
+  {
+    tag: '휴식',
+    title: '1인용 소파 각반 배치',
+    desc: '쉬는 시간 · 식사시간, 편하게 쉬어 갈 휴식 공간!',
+  },
+]
+
+export const about = {
+  headline: ['회장단의 든든한 오른팔,', '여러분의 친근한 부회장.'],
+  // TODO: 자기소개 3~4줄. 한 줄에 한 문장씩 넣어주세요.
+  lines: [],
+}
+
+export const song = {
+  title: '이하원 캠프송',
+  src: 'audio/song.m4a',
+  // TODO: 가사. 한 줄에 하나씩.
+  lyrics: [],
+}
+
+export const message = {
+  // TODO: 하고 싶은 말. 한 줄에 한 문장씩.
+  lines: [],
+}
+
+// 선관위에서 안 된다고 하면 enabled를 false로 바꾸면 문의 섹션이 사라져요.
+export const contact = {
+  enabled: true,
+  // TODO: 인스타 아이디 (@ 빼고)
+  instagram: '',
+  // TODO: 디스코드 사용자명
+  discord: '',
+  // 선택: 디스코드 숫자 ID (있으면 "프로필 열기" 링크도 생겨요)
+  discordId: '',
+}
+
+export const closing = '조용히 듣고, 확실히 움직이겠습니다.'
