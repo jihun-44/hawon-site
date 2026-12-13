@@ -60,7 +60,7 @@ export const song = {
 
 // 선관위에서 안 된다고 하면 enabled를 false로 바꾸면 문의 섹션이 사라져요.
 export const contact = {
-  enabled: true,
+  enabled: false,
   // 인스타 아이디 (@ 빼고)
   instagram: 'hxwon10',
   // 선택: 디스코드 사용자명 (있으면 "사용자명 복사" 버튼이 생겨요)

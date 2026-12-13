@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { logo, song } from '../data.js'
+import { song } from '../data.js'
 
 // 오른쪽 아래 구석에 고정된 CD 플레이어. 자동재생 없음: 누를 때만 재생, 계속 반복.
 export default function Song() {
@@ -14,7 +14,7 @@ export default function Song() {
 
   return (
     <div className="player">
-      <img className={`cd ${playing ? 'is-spin' : ''}`} src={logo} alt="" />
+      <img className={`cd ${playing ? 'is-spin' : ''}`} src="img/face-cd.webp" alt="" />
       <span className="player-title">{song.title}</span>
       <button type="button" className="player-btn" onClick={toggle} aria-label={playing ? '선거송 일시정지' : '선거송 재생'}>
         {playing ? (
